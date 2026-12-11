@@ -1,0 +1,35 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "mergeConfidence:all-badges",
+        "config:recommended",
+        "group:monorepos",
+        "group:recommended",
+        "helpers:pinGitHubActionDigestsToSemver"
+    ],
+    "labels": [
+        "renovate"
+    ],
+    "semanticCommits": "disabled",
+    "packageRules": [
+        {
+            "matchUpdateTypes": [
+                "major"
+            ],
+            // Default to 7 day dependency cooldowns.
+            "minimumReleaseAge": "7 days",
+            "automerge": false
+        },
+        {
+            "matchUpdateTypes": [
+                "minor",
+                "patch"
+            ],
+            // Default to 7 day dependency cooldowns.
+            "minimumReleaseAge": "7 days",
+            "description": "Auto-merge most dependency updates.",
+            "matchCurrentVersion": "!/^0/",
+            "automerge": true
+        },
+    ]
+}
