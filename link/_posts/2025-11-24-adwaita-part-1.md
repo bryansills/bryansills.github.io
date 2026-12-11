@@ -1,0 +1,43 @@
+---
+layout: link
+title: A very silly exercise in testing backwards compatibility
+---
+
+- give reasoning
+- blah
+- android studio wizard only lets you create projects with a min API of 16
+- rip out the AndroidX stuff
+- side benefit: tiny app!
+- roadblock 1: can't run an api 7 emulator
+- attempt 1: android x86 images on the internet archive
+- qemu??? i don't want to deal with that
+- solution 1: just buy a phone on ebay. its $16.
+- roadblock 2: usb debugging does not recognize my 2024 macbook air
+- usb 1.1 issues?
+- solution 2: download APKs off the internet. no https tho!
+- roadblock 3: need a SD card
+- solution 3: steal one from an unused raspberry pi
+- add appcompat 25.4.0
+    - last one with any v7 support
+- appcompat v7's min API level is actually v9?
+- problem 3: old phone crashes at launch
+    - (learned after i got my linux laptop working) minification causes `VerifyError` on old phone?
+- i need logcat. boot up 2010 laptop with fedora.
+- after much digging into ADB, realize the issue is with libusb backend in ADB. using old internal backend works just fine.
+- solution 3: just disable minification. maybe someone else knows the correct solution here...
+- problem 5: dex limit might be an issue soon
+- solution 5: `Multidex`
+    - gotta do desugaring as well? AGP complained i think
+    - oddly have to do the androidx version of multidex here because AGP is silly
+- java is annoying. move to kotlin is easy!
+- coroutines? sadly, no. it uses `AutoCloseable` (JDK 7) somewhere internally and we can't desugar that...
+- location is fairly straightforward
+    - `Build.VERSION.SDK_INT` sees its first usages
+    - `LocationManager.requestLocationUpdates()` is API 1!
+    - on >Android 6.0 gotta request runtime permission and we can't use Activity Results API...
+    - location providers are a little weird, but still work
+    - Google Maps still works on the old phone! kudos.
+    - coroutine `Flow` is basically a suspending callback, so just use callbacks/listeners here...
+- [add notes about ViewController here]
+- https://stackoverflow.com/questions/32472263/apache-http-client-removal-from-api23-will-that-have-an-effect-on-volley
+- https://github.com/square/okhttp/blob/parent-1.6.0/website/index.html#L67
